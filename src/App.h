@@ -1,8 +1,9 @@
 #pragma once
 #include <windows.h>
 #include <memory>
-#include "DesktopWindow.h"
 #include "Storage.h"
+#include "DesktopWindow.h"
+#include "Watcher.h"
 
 namespace dio {
 
@@ -15,9 +16,14 @@ public:
     int  Run(int nCmdShow);
 
 private:
-    HINSTANCE                       m_hInst = nullptr;
-    std::unique_ptr<DesktopWindow>  m_window;
-    Layout                          m_layout;
+    void SeedDefaults();
+    void Rescan();
+
+    HINSTANCE                      m_hInst = nullptr;
+    std::unique_ptr<DesktopWindow> m_window;
+    Layout                         m_layout;
+    Watcher                        m_userWatcher;
+    Watcher                        m_publicWatcher;
 };
 
 } // namespace dio

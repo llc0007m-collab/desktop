@@ -9,19 +9,30 @@ if(NOT WIN32)
     message(FATAL_ERROR "DIO targets Windows only.")
 endif()
 
+include(FetchContent)
+FetchContent_Declare(nlohmann_json
+    GIT_REPOSITORY https://github.com/nlohmann/json.git
+    GIT_TAG v3.11.3
+    GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(nlohmann_json)
+
 add_executable(dio WIN32
     src/main.cpp
     src/App.cpp
     src/DesktopWindow.cpp
+    src/DesktopShell.cpp
     src/IconScanner.cpp
-    src/Storage.cpp
+    src/IconCache.cpp
+    src/Layout.cpp
     src/RuleEngine.cpp
+    src/Storage.cpp
     src/Watcher.cpp
 )
 
 target_include_directories(dio PRIVATE src)
 
 target_link_libraries(dio PRIVATE
+    nlohmann_json::nlohmann_json
     d2d1 dwrite windowscodecs
     shell32 shlwapi ole32 uuid
     user32 gdi32
@@ -29,8 +40,7 @@ target_link_libraries(dio PRIVATE
 
 target_compile_definitions(dio PRIVATE
     UNICODE _UNICODE
-    NOMINMAX WIN32_LEAN_AND_MEAN
-)
+    NOMINMAX WIN32_LEAN_AND_MEAN)
 
 if(MSVC)
     target_compile_options(dio PRIVATE /W4 /permissive- /utf-8)

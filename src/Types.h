@@ -5,6 +5,9 @@
 
 namespace dio {
 
+// Custom window messages
+constexpr UINT WM_DIO_RESCAN = WM_APP + 1;
+
 struct IconItem {
     std::wstring path;
     std::wstring target;

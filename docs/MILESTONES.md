@@ -1,16 +1,24 @@
 # Milestones
 
-| Week | Goal | Definition of Done |
-|------|------|--------------------|
-| 1 | Overlay window attached to WorkerW | Transparent full-screen child of WorkerW, diagnostic rectangle visible, clean shutdown |
-| 2 | Scan desktop + icon bitmap cache | `IconScanner` returns all `.lnk`/`.url`, bitmaps cached in memory |
-| 3 | Group rendering + drag-and-drop | Groups laid out, icons draggable across groups, `pinned` flag set |
-| 4 | Rule engine + layout.json persistence | Rules auto-assign unpinned icons; layout round-trips via JSON |
-| 5 | ReadDirectoryChangesW integration | New/removed shortcuts reflected without restart |
-| 6 | Idle sleep, perf tuning, packaging | Meets perf budget, single exe ≤ 2 MB |
+| Week | Goal | Status |
+|------|------|--------|
+| 1 | Overlay window attached to WorkerW | ✅ shipped |
+| 2 | Scan desktop + icon bitmap cache | ✅ shipped |
+| 3 | Group rendering + drag-and-drop | ✅ shipped |
+| 4 | Rule engine + layout.json persistence | ✅ shipped |
+| 5 | ReadDirectoryChangesW integration | ✅ shipped |
+| 6 | Hide native icons, perf tuning, packaging | ✅ shipped |
 
 ## Performance budget
 - Cold start ≤ 300 ms
 - Idle memory ≤ 25 MB
 - Idle CPU ≤ 0.05%
 - Drag FPS ≥ 60
+
+## Post-MVP backlog
+- True alpha-blended panels over wallpaper (WS_EX_LAYERED top-level with UpdateLayeredWindow)
+- Context menu (rename groups, toggle collapse, delete rule)
+- Search box via global hotkey
+- Multi-monitor per-monitor overlays
+- Icon label rendering under each cell
+- Background thread for icon extraction to keep first paint snappy
