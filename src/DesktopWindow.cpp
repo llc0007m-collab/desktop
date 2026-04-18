@@ -3,6 +3,7 @@
 #include <shellapi.h>
 
 // Win32's DrawText macro clashes with ID2D1RenderTarget::DrawText.
+// We avoid the conflict entirely by using DrawTextLayout below.
 #ifdef DrawText
 #undef DrawText
 #endif
@@ -209,12 +210,23 @@ void DesktopWindow::OnPaint() {
             m_rt->FillRoundedRectangle(bodyRR, m_brushBody.Get());
         }
 
-        if (m_textFormat) {
+        if (m_textFormat && m_dwrite) {
             D2D1_RECT_F t = lg.titleBar;
             t.left += 12.0f;
-            m_rt->DrawText(g.title.c_str(),
+            Microsoft::WRL::ComPtr<IDWriteTextLayout> layout;
+            HRESULT hr = m_dwrite->CreateTextLayout(
+                g.title.c_str(),
                 static_cast<UINT32>(g.title.size()),
-                m_textFormat.Get(), t, m_brushText.Get());
+                m_textFormat.Get(),
+                t.right - t.left,
+                t.bottom - t.top,
+                layout.GetAddressOf());
+            if (SUCCEEDED(hr) && layout) {
+                m_rt->DrawTextLayout(
+                    D2D1::Point2F(t.left, t.top),
+                    layout.Get(),
+                    m_brushText.Get());
+            }
         }
 
         for (const auto& ip : lg.icons) {
